@@ -1,4 +1,164 @@
-elif dist1 <= 20:
+import pyxel
+import random
+import os
+move = [0,0,1,1,1,2,2,2,3,3,3,3,2,2,2,1,1,1,0,0,0,-1,-1,-1,-2,-2,-2,-3,-3,-3,-3,-2,-2,-2,-1,-1,-1]
+class App:
+    def __init__(self):     
+        # 画面の大きさ
+        pyxel.init(200, 200, title="幽霊退治", fps=20) # fps は画面が切り替わる頻度        # 初期画面を         
+        
+        #音楽
+        self.music_flug =False        
+
+        # マウスを使えるようにする
+        pyxel.mouse(True)
+        
+        # リソースファイルの読み込み
+        resource_dir = os.path.dirname(os.path.abspath(__file__))
+        resource_path = os.path.join(resource_dir, "chiko_game.pyxres")
+        print("Pyxel version:", getattr(pyxel, "VERSION", "unknown"))
+        print("Current directory:", os.getcwd())
+        print("Files:", os.listdir(resource_dir))
+        print("Resource exists:", os.path.isfile(resource_path))
+        if not os.path.isfile(resource_path):
+            raise FileNotFoundError(resource_path)
+        pyxel.load(resource_path)
+                      
+        # 幽霊の座標
+        self.ghost1_x, self.ghost1_y = 300, 300    # 幽霊1 の座標
+        self.ghost2_x, self.ghost2_y = 300, 300    # 幽霊2 の座標
+        self.ghost3_x, self.ghost3_y = 300, 300    # 幽霊3 の座標
+        self.ghost4_x, self.ghost4_y = 300, 300    # 幽霊4 の座標
+        self.ghost5_x, self.ghost5_y = 300, 300    # 死神の座標
+        self.ghost6_x, self.ghost6_y = 300, 300    # 透明人間の座標
+        
+        
+        # ヒットしたときの座標
+        self.hitt1_x, self.hitt1_y = 300, 300    # ヒット幽霊1 の座標
+        self.hitt2_x, self.hitt2_y = 300, 300    # ヒット幽霊2 の座標
+        self.hitt3_x, self.hitt3_y = 300, 300    # ヒット幽霊3 の座標 
+        self.hitt4_x, self.hitt4_y = 300, 300    # ヒット幽霊4 の座標  
+        self.hitt5_x, self.hitt5_y = 300, 300    # ヒット死神の座標
+        self.hitt6_x, self.hitt6_y = 300, 300    # ヒット透明人間の座標
+        self.hitt7_x, self.hitt7_y = 300, 300    # ヒット砂時計の座標
+    
+        
+        #砂時計の座標
+        self.sunax, self.sunay=300,300
+        self.suna_x1 = random.randint(40,160)  # 1回目の砂時計x座標　
+        self.suna_x2 = random.randint(40,160)  # 2回目の砂時計x座標
+        
+        # 人魂1の値（変数を定義)
+        self.bx = 100   # x 座標用
+        self.by = 100   # y 座標用
+        self.vx = 1   # x スピード用
+        self.vy = 0.5   # y スピード用
+        
+        # 人魂2の値（変数を定義)
+        self.cx = 150   # x 座標用
+        self.cy = 50   # y 座標用
+        self.wx = -0.4   # x スピード用
+        self.wy = -0.6   # y スピード用
+        
+        # 時間のカウント
+        self.time = 30   # 現在の時間
+        self.time_up = 50 # タイムアップまでの時間
+        self.hit_1_time, self.hit_2_time, self.hit_3_time, self.hit_4_time,self.hit_5_time,self.hit_6_time, self.hit_7_time,self.hit_8_time = 0,0,0,0,0,0,0,0 #########################
+        
+        # 透明人間の色
+        self.colk = 7 
+        # ヒットの座標
+        self.hitt_x, self.hitt_y = 300, 300    # ヒット の座標
+        
+        # スコア表示
+        self.score = 0
+        
+        pyxel.run(self.update, self.draw)
+
+    def update(self):
+         # Q ボタンで終了
+        if pyxel.btnp(pyxel.KEY_Q): # Qキーで終了
+            pyxel.quit()
+        
+        if self.music_flug == False:
+            pyxel.playm(0,loop=True)
+            self.music_flug=True
+        
+        # 現在の時間を経過させる
+        self.time += 1
+            
+        # 幽霊出現時間のサイクルとタイミング
+        if self.time % 60 == 10:
+            self.ghost1_x, self.ghost1_y = random.randint(20, 180), random.randint(20, 180)    # 幽霊1 の座標
+        if self.time % 70 == 5:
+            self.ghost2_x, self.ghost2_y = random.randint(20, 180), random.randint(20, 180)    # 幽霊2 の座標
+        if self.time % 80 == 20:
+            self.ghost3_x, self.ghost3_y = random.randint(20, 180), random.randint(20, 180)    # 幽霊3 の座標
+        if self.time % 120 == 40:
+            self.ghost4_x, self.ghost4_y = random.randint(20, 180), random.randint(20, 180)    # 幽霊4 の座標
+        if self.time % 140 == 50:
+            self.ghost5_x, self.ghost5_y = random.randint(20, 180), random.randint(20, 180)    # 死神 の座標
+        if self.time % 300 == 10:
+            self.ghost6_x, self.ghost6_y = random.randint(20, 180), random.randint(140, 180)    # 透明人間 の座標
+                        
+        if self.time % 60 == 0:
+            self.ghost1_x, self.ghost1_y = 300, 300    # 幽霊1 の座標
+        if self.time % 70 == 0:
+            self.ghost2_x, self.ghost2_y = 300, 300    # 幽霊2 の座標
+        if self.time % 80 == 0:
+            self.ghost3_x, self.ghost3_y = 300, 300    # 幽霊3 の座標
+        if self.time % 120 == 0:
+              self.ghost4_x, self.ghost4_y = 300, 300    # 幽霊4 の座標
+        if self.time % 140 == 0:
+            self.ghost5_x, self.ghost5_y = 300, 300    # 死神の座標
+        if self.time % 300 == 0:
+            self.ghost6_x, self.ghost6_y = 300, 300    # 透明人間の座標
+            
+        #砂時計の動き
+        if self.time >= 800:
+            self.sunax=self.suna_x2
+            self.sunay+=3
+        elif self.time >= 500 and self.time <= 700:
+            self.sunax=self.suna_x1
+            self.sunay+=2
+        else:
+            self.sunay= -10
+
+            
+        # マウスをクリックしたときの座標
+        if pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT):
+            mx = pyxel.mouse_x
+            my = pyxel.mouse_y            
+            dist1 = ((self.ghost1_x - mx)**2 + (self.ghost1_y - my)**2)**0.5  #幽霊1との距離
+            dist2 = ((self.ghost2_x - mx)**2 + (self.ghost2_y - my)**2)**0.5  #幽霊2との距離
+            dist3 = ((self.ghost3_x - mx)**2 + (self.ghost3_y - my)**2)**0.5  #幽霊3との距離
+            dist4 = ((self.ghost4_x - mx)**2 + (self.ghost4_y - my)**2)**0.5  #幽霊4との距離
+            dist5 = ((self.ghost5_x - mx)**2 + (self.ghost5_y - my)**2)**0.5  # 死神との距離
+            dist6 = ((self.ghost6_x - mx)**2 + (self.ghost6_y - my)**2)**0.5  # 透明人間との距離
+            dist7 = ((self.sunax - mx)**2 + (self.sunay - my)**2)**0.5         # 砂時計との距離
+            dist8 = ((self.cx - mx)**2 + (self.cy - my)**2)**0.5         # 眼鏡人魂との距離
+            
+            if dist5 <= 20:
+                self.hitt5_x, self.hitt5_y = self.ghost5_x, self.ghost5_y    # ヒット 幽霊5(死神)の座標
+                self.ghost5_x, self.ghost5_y = 300, 300
+                self.score -= 100
+                self.hit_5_time = self.time  ###########
+            elif  dist4<= 25:
+                self.hitt4_x, self.hitt4_y = self.ghost4_x, self.ghost4_y    # ヒット 幽霊4の座標
+                self.ghost4_x, self.ghost4_y = 300, 300 
+                self.score += 30
+                self.hit_4_time = self.time ###############
+            elif dist3 <= 10:
+                self.hitt3_x, self.hitt3_y = self.ghost3_x, self.ghost3_y    # ヒット 幽霊3の座標
+                self.ghost3_x, self.ghost3_y = 300, 300 
+                self.score += 20
+                self.hit_3_time = self.time ##############
+            elif dist2 <= 15:
+                self.hitt2_x, self.hitt2_y = self.ghost2_x, self.ghost2_y    # ヒット 幽霊2の座標
+                self.ghost2_x, self.ghost2_y = 300, 300 
+                self.score += 25
+                self.hit_2_time = self.time  ###########
+            elif dist1 <= 20:
                 self.hitt1_x, self.hitt1_y = self.ghost1_x, self.ghost1_y    # ヒット 幽霊1の座標
                 self.ghost1_x, self.ghost1_y = 300, 300
                 self.score += 30
