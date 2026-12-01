@@ -1,4 +1,4 @@
-            elif dist1 <= 20:
+elif dist1 <= 20:
                 self.hitt1_x, self.hitt1_y = self.ghost1_x, self.ghost1_y    # ヒット 幽霊1の座標
                 self.ghost1_x, self.ghost1_y = 300, 300
                 self.score += 30
