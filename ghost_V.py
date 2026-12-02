@@ -15,7 +15,7 @@ class App:
         
         # リソースファイルの読み込み
         resource_dir = os.path.dirname(os.path.abspath(__file__))
-        resource_path = os.path.join(resource_dir, "chiko_game.pyxres")
+        resource_path = os.path.join(resource_dir, "chiko_game_new.pyxres")
         print("Pyxel version:", getattr(pyxel, "VERSION", "unknown"))
         print("Current directory:", os.getcwd())
         print("Files:", os.listdir(resource_dir))
